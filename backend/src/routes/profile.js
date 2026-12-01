@@ -16,8 +16,8 @@ const refreshRateLimiter = new expressRateLimit({
 })
 
 const router = express.Router();
-router.post("/register",registerUser);
-router.post("/login",loginRateLimiter,loginUser);
-router.post("/refresh",refreshRateLimiter,refreshUser);
+router.post("/auth/register",registerUser);
+router.post("/auth/login",loginRateLimiter,loginUser);
+router.post("/auth/refresh",refreshRateLimiter,refreshUser);
 
 export default router;
