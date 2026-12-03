@@ -77,27 +77,35 @@ const Home = () => {
             <form onSubmit={onFormSubmit} method="post">
             {
                 (tabIdx == 0 ? 
-                <div className='flex flex-col justify-between gap-3'>
-                    <div className='flex flex-col'>
-                        <h3 className='uppercase'>email</h3>
-                        <input className='bg-blue-50  border-blue-950 border-2 rounded-md px-2' name="email" type="email" placeholder='ENTER YOUR EMAIL' value={formData.email} onChange={changePropValue}/>
+                <div className='flex flex-col gap-3'>
+                    <div className='flex flex-col gap-1'>
+                        <h3 className='uppercase text-sm font-medium text-blue-900'>email</h3>
+                        <input className='bg-white text-sm text-blue-900 border-blue-200 border-2 rounded-md px-3 py-2 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' name="email" type="email" placeholder='ENTER YOUR EMAIL' value={formData.email} onChange={changePropValue}/>
                     </div>
-                    <div className='flex flex-col'>
-                        <h3 className='uppercase'>password</h3>
-                        <input className='bg-blue-50  border-blue-950 border-2 rounded-md px-2' name="password" type="password" placeholder='ENTER YOUR PASSWORD' value={formData.password} onChange={changePropValue}/>
+                    <div className='flex flex-col gap-1'>
+                        <h3 className='uppercase text-sm font-medium text-blue-900'>password</h3>
+                        <input className='bg-white  border-blue-200 border-2 rounded-md px-3 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' name="password" type="password" placeholder='ENTER YOUR PASSWORD' value={formData.password} onChange={changePropValue}/>
                     </div>
-                    <button className='bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-500 shadow-elevated shadow-gray-600 transition-all focus:ring-2 focus:ring-blue-500 focus:outline-none' type="submit">Login</button>
+                    <button className='bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-500 shadow-elevated shadow-gray-600 transition-all' type="submit">Login</button>
                 </div> : 
-                <div className='flex flex-col'>
-                    <h3 className='uppercase'>email</h3>
-                    <input name="email" type="email" value={formData.email} onChange={changePropValue}/>
-                    <h3 className='uppercase'>name</h3>
-                    <input name="username" type="text" value={formData.username} onChange={changePropValue}/>
-                    <h3 className='uppercase'>password</h3>
-                    <input name="password" type="password" value={formData.password} onChange={changePropValue}/>
-                    <h3 className='uppercase'>repeat password</h3>
-                    <input name="repeat_password" type="password" value={formData.repeat_password} onChange={changePropValue}/>
-                    <button className='bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-500 hover:text-blue-200 shadow-elevated shadow-gray-600 transition-all' type="submit">Register</button>
+                <div className='flex flex-col gap-3'>
+                    <div className='flex flex-col gap-1'>
+                        <h3 className='uppercase text-sm font-medium text-blue-900'>email</h3>
+                        <input className='bg-white  border-blue-200 border-2 rounded-md px-3 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' name="email" type="email" placeholder='ENTER YOUR EMAIL' value={formData.email} onChange={changePropValue}/>
+                    </div>
+                    <div className='flex flex-col gap-1'>
+                        <h3 className='uppercase text-sm font-medium text-blue-900'>name</h3>
+                        <input className='bg-white  border-blue-200 border-2 rounded-md px-3 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' name="username" type="text" placeholder='ENTER YOUR NAME' value={formData.username} onChange={changePropValue}/>
+                    </div>
+                    <div className='flex flex-col gap-1'>
+                        <h3 className='uppercase text-sm font-medium text-blue-900'>password</h3>
+                        <input className='bg-white  border-blue-200 border-2 rounded-md px-3 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' name="password" type="password" placeholder='ENTER YOUR PASSWORD' value={formData.password} onChange={changePropValue}/>
+                    </div>
+                    <div className='flex flex-col gap-1'>
+                        <h3 className='uppercase text-sm font-medium text-blue-900'>repeat password</h3>
+                        <input className='bg-white  border-blue-200 border-2 rounded-md px-3 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' name="repeat_password" type="password" placeholder='REPEAT YOUR PASSWORD' value={formData.repeat_password} onChange={changePropValue}/>
+                    </div>
+                    <button className='bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-500 shadow-elevated shadow-gray-600 transition-all' type="submit">Register</button>
                 </div>)
             }
             </form>
