@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+:root {
+  color-scheme: light;
+}
+
 @theme {
   --color-white: #ffffff;
   
@@ -18,4 +22,8 @@
   --shadow-card:    0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-elevated: 0 4px 12px rgb(0 0 0 / 0.12);
   --shadow-modal:   0 20px 40px rgb(0 0 0 / 0.2);
+}
+
+.react-flow__node {
+  cursor: default !important;
 }
