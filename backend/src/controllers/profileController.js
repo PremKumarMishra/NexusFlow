@@ -48,7 +48,7 @@ export const registerUser = async(req,res) =>
         res.status(201).json({status:"User registration successful"})
     }
     catch (error)
-    {
+    {   
         if (error.code === 11000)
         {
             const field = Object.keys(error.keyValue || {})[0];
