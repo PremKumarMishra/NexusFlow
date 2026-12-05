@@ -67,37 +67,47 @@ const Home = () => {
     }
 
     setIsSubmitting(true);
-    try {
-      if (tabIdx === 0) {
-        const { email, password } = formData;
-        await axios.post('http://localhost:5000/profile/auth/login', {
-          email,
-          password,
-        });
-        showInfo('Signed in successfully.', 'Welcome Back');
-      } else {
-        const { email, password, username } = formData;
-        await axios.post('http://localhost:5000/profile/auth/register', {
-          email,
-          password,
-          username,
-        });
-        showInfo('Account created! You can now sign in.', 'Registered');
-        switchTab(0);
-      }
-    } catch (err) {
-      const msg =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        'Unable to reach the server. Please try again.';
-      showError(msg, tabIdx === 0 ? 'Login Failed' : 'Registration Failed');
-    } finally {
-      setIsSubmitting(false);
+    try 
+    {
+        if (tabIdx === 0) 
+        {
+            const { email, password } = formData;
+            await axios.post('http://localhost:5000/profile/auth/login', 
+            {
+                email,
+                password,
+            });
+            showInfo('Signed in successfully.', 'Welcome Back');
+        } 
+        else 
+        {
+            const { email, password, username } = formData;
+            const resp = await axios.post('http://localhost:5000/profile/auth/register', {
+                email,
+                password,
+                username,
+            });
+            console.log(resp);
+            
+            showInfo('Account created! You can now sign in.', 'Registered');
+            switchTab(0);
+        }
+    }
+    catch (err) 
+    {
+        console.log(err.response);
+        
+        const msg = err.response?.data?.status || 'Unable to reach the server. Please try again.';
+        showError(msg, tabIdx === 0 ? 'Login Failed' : 'Registration Failed');
+    } 
+    finally 
+    {
+        setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-slate-50 via-white to-blue-50/70 text-blue-950 flex items-center">
+    <div className="min-h-screen w-full bg-gradient-to-br from-slate-50 via-white to-blue-50/50 text-blue-950 flex items-center">
       <Modal
         isOpen={modal.isOpen}
         type={modal.type}
@@ -110,10 +120,9 @@ const Home = () => {
         {/* Left Side: Visual IoT Telemetry Node Connected Template Showcase */}
         <section className="lg:col-span-7 xl:col-span-8 flex flex-col gap-5 min-w-0">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 shadow-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-              NexusFlow Platform
-            </div>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-blue-600">
+              NexusFlow
+            </span>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
               Visual IoT Telemetry &amp; Rule Automation
             </h1>
@@ -234,13 +243,9 @@ const Home = () => {
                 type="submit"
                 disabled={isSubmitting}
               >
-                {isSubmitting
-                  ? tabIdx === 0
-                    ? 'Signing in...'
-                    : 'Creating account...'
-                  : tabIdx === 0
-                  ? 'Sign In'
-                  : 'Create Account'}
+                {   isSubmitting ? tabIdx === 0 ? 'Signing in...' : 'Creating account...'
+                    : tabIdx === 0 ? 'Sign In' : 'Create Account'
+                }
               </button>
             </form>
           </div>

@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ReactFlow,
-  Background,
-  BackgroundVariant,
   useEdgesState,
   useNodesState,
 } from '@xyflow/react';
@@ -47,8 +45,7 @@ function SensorStreamNode({ data }) {
       title="Sensor Stream"
       subtitle="Device Telemetry"
       icon={<SensorIcon />}
-      iconClass="bg-blue-50 text-blue-600 border-blue-100"
-      statusDotClass="bg-emerald-500"
+      iconClass="bg-blue-50 text-blue-600"
       hasOutput
       activeOutput
     >
@@ -59,7 +56,7 @@ function SensorStreamNode({ data }) {
         </span>
       </div>
       <div className="flex items-center justify-between text-[11.5px]">
-        <span className="text-slate-500">Rate</span>
+        <span className="text-slate-500">Throughput</span>
         <span className="font-mono tabular-nums text-slate-700">1,240 msg/s</span>
       </div>
     </BaseNode>
@@ -72,8 +69,7 @@ function StorageSinkNode() {
       title="Metrics Store"
       subtitle="Time-Series Archive"
       icon={<StorageIcon />}
-      iconClass="bg-indigo-50 text-indigo-600 border-indigo-100"
-      statusDotClass="bg-emerald-500"
+      iconClass="bg-indigo-50 text-indigo-600"
       hasInput
       activeInput
     >
@@ -83,9 +79,7 @@ function StorageSinkNode() {
       </div>
       <div className="flex items-center justify-between text-[11.5px]">
         <span className="text-slate-500">Status</span>
-        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200/70 px-1.5 py-0.5 text-[10.5px] font-medium text-emerald-700">
-          Ingesting
-        </span>
+        <span className="text-[11px] font-medium text-emerald-700">Ingesting</span>
       </div>
     </BaseNode>
   );
@@ -99,18 +93,13 @@ function RuleEvaluatorNode({ data }) {
       title="Threshold Rule"
       subtitle="Condition Filter"
       icon={<RuleIcon />}
-      iconClass={
-        alerted
-          ? 'bg-amber-50 text-amber-600 border-amber-200'
-          : 'bg-slate-100 text-slate-700 border-slate-200'
-      }
-      statusDotClass={alerted ? 'bg-amber-500' : 'bg-blue-500'}
+      iconClass={alerted ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-700'}
       hasInput
       hasOutput
       activeInput
       activeOutput={alerted}
       highlighted={alerted}
-      highlightClass="border-amber-300 ring-2 ring-amber-100/70"
+      highlightClass="border-amber-300/90"
     >
       <div className="flex items-center justify-between text-[11.5px]">
         <span className="text-slate-500">Condition</span>
@@ -119,12 +108,10 @@ function RuleEvaluatorNode({ data }) {
         </span>
       </div>
       <div className="flex items-center justify-between text-[11.5px]">
-        <span className="text-slate-500">Evaluation</span>
+        <span className="text-slate-500">State</span>
         <span
-          className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10.5px] font-medium ${
-            alerted
-              ? 'bg-amber-50 text-amber-700 border-amber-200'
-              : 'bg-slate-50 text-slate-600 border-slate-200'
+          className={`text-[11px] font-medium ${
+            alerted ? 'text-amber-700' : 'text-slate-600'
           }`}
         >
           {alerted ? 'Triggered' : 'Normal'}
@@ -142,16 +129,11 @@ function AlertActionNode({ data }) {
       title="Alert Webhook"
       subtitle="Notification Action"
       icon={<AlertIcon />}
-      iconClass={
-        alerted
-          ? 'bg-rose-50 text-rose-600 border-rose-200'
-          : 'bg-slate-100 text-slate-600 border-slate-200'
-      }
-      statusDotClass={alerted ? 'bg-rose-500' : 'bg-slate-300'}
+      iconClass={alerted ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}
       hasInput
       activeInput={alerted}
       highlighted={alerted}
-      highlightClass="border-rose-300 ring-2 ring-rose-100/70"
+      highlightClass="border-rose-300/90"
     >
       <div className="flex items-center justify-between text-[11.5px]">
         <span className="text-slate-500">Channel</span>
@@ -160,10 +142,8 @@ function AlertActionNode({ data }) {
       <div className="flex items-center justify-between text-[11.5px]">
         <span className="text-slate-500">Delivery</span>
         <span
-          className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10.5px] font-medium ${
-            alerted
-              ? 'bg-rose-50 text-rose-700 border-rose-200'
-              : 'bg-slate-50 text-slate-500 border-slate-200'
+          className={`text-[11px] font-medium ${
+            alerted ? 'text-rose-700' : 'text-slate-500'
           }`}
         >
           {alerted ? 'Dispatched' : 'Standby'}
@@ -178,7 +158,7 @@ const INITIAL_EDGES = [
     id: 'edge-sensor-storage',
     source: 'sensor-source',
     target: 'storage-sink',
-    type: 'smoothstep',
+    type: 'default',
     animated: true,
     style: { stroke: '#3b82f6', strokeWidth: 1.75 },
   },
@@ -186,7 +166,7 @@ const INITIAL_EDGES = [
     id: 'edge-sensor-rule',
     source: 'sensor-source',
     target: 'rule-evaluator',
-    type: 'smoothstep',
+    type: 'default',
     animated: true,
     style: { stroke: '#3b82f6', strokeWidth: 1.75 },
   },
@@ -194,9 +174,9 @@ const INITIAL_EDGES = [
     id: 'edge-rule-alert',
     source: 'rule-evaluator',
     target: 'alert-action',
-    type: 'smoothstep',
+    type: 'default',
     animated: false,
-    style: { stroke: '#cbd5e1', strokeWidth: 1.5, strokeDasharray: '4 4' },
+    style: { stroke: '#cbd5e1', strokeWidth: 1.5, strokeDasharray: '5 5' },
   },
 ];
 
@@ -204,25 +184,25 @@ const INITIAL_NODES = [
   {
     id: 'sensor-source',
     type: 'sensor',
-    position: { x: 20, y: 105 },
+    position: { x: 10, y: 112 },
     data: { temp: 78.6, threshold: THRESHOLD_LIMIT },
   },
   {
     id: 'storage-sink',
     type: 'storage',
-    position: { x: 290, y: 20 },
+    position: { x: 290, y: 18 },
     data: { temp: 78.6, threshold: THRESHOLD_LIMIT },
   },
   {
     id: 'rule-evaluator',
     type: 'rule',
-    position: { x: 290, y: 185 },
+    position: { x: 290, y: 204 },
     data: { temp: 78.6, threshold: THRESHOLD_LIMIT },
   },
   {
     id: 'alert-action',
     type: 'action',
-    position: { x: 560, y: 185 },
+    position: { x: 565, y: 204 },
     data: { temp: 78.6, threshold: THRESHOLD_LIMIT },
   },
 ];
@@ -270,67 +250,34 @@ export function Node() {
           animated: alerted,
           style: alerted
             ? { stroke: '#e11d48', strokeWidth: 1.75 }
-            : { stroke: '#cbd5e1', strokeWidth: 1.5, strokeDasharray: '4 4' },
+            : { stroke: '#cbd5e1', strokeWidth: 1.5, strokeDasharray: '5 5' },
         };
       })
     );
   }, [temp, alerted, setNodes, setEdges]);
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-slate-200/90 bg-white/90 shadow-card select-none">
-      <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-          <span className="h-2 w-2 rounded-full bg-blue-600" />
-          <span>Workflow Preview</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-500">Telemetry Automation</span>
-        </div>
-        <div
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
-            alerted
-              ? 'bg-rose-50 text-rose-700 border-rose-200'
-              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          }`}
-        >
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              alerted ? 'bg-rose-500' : 'bg-emerald-500'
-            }`}
-          />
-          {alerted ? 'Alert Triggered' : 'Live Stream'}
-        </div>
-      </div>
-
-      <div className="h-[340px] lg:h-[380px] w-full pointer-events-none bg-slate-50/35">
-        <ReactFlow
-          colorMode="light"
-          nodes={nodes}
-          edges={edges}
-          nodeTypes={nodeTypes}
-          fitView
-          fitViewOptions={{ padding: 0.14 }}
-          nodesDraggable={false}
-          nodesConnectable={false}
-          elementsSelectable={false}
-          nodesFocusable={false}
-          edgesFocusable={false}
-          panOnDrag={false}
-          zoomOnScroll={false}
-          zoomOnPinch={false}
-          zoomOnDoubleClick={false}
-          preventScrolling={false}
-          proOptions={{ hideAttribution: true }}
-          style={{ backgroundColor: 'transparent' }}
-        >
-          <Background
-            variant={BackgroundVariant.Dots}
-            bgColor="transparent"
-            gap={22}
-            size={1}
-            color="#cbd5e1"
-          />
-        </ReactFlow>
-      </div>
+    <div className="h-[360px] lg:h-[400px] w-full pointer-events-none select-none">
+      <ReactFlow
+        colorMode="light"
+        nodes={nodes}
+        edges={edges}
+        nodeTypes={nodeTypes}
+        fitView
+        fitViewOptions={{ padding: 0.1 }}
+        nodesDraggable={false}
+        nodesConnectable={false}
+        elementsSelectable={false}
+        nodesFocusable={false}
+        edgesFocusable={false}
+        panOnDrag={false}
+        zoomOnScroll={false}
+        zoomOnPinch={false}
+        zoomOnDoubleClick={false}
+        preventScrolling={false}
+        proOptions={{ hideAttribution: true }}
+        style={{ backgroundColor: 'transparent' }}
+      />
     </div>
   );
 }
