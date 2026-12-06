@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Modal from './Modal';
 import { Node } from './Node';
@@ -17,6 +18,7 @@ const Home = () => {
   const [tabIdx, setTabIdx] = useState(0);
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   const [modal, setModal] = useState({
     isOpen: false,
@@ -78,6 +80,7 @@ const Home = () => {
                 password,
             });
             showInfo('Signed in successfully.', 'Welcome Back');
+            navigate('/workflow');
         } 
         else 
         {
