@@ -3,74 +3,54 @@ import { LucidePlus,Workflow,Computer,ArrowRight } from 'lucide-react'
 
 const Sidebar = ({isOpen}) => {
   return (
-    <aside className={`fixed h-screen left-0 z-40  w-64 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-transform ease-in-out duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+    <aside className={`fixed inset-y-0 left-0 top-[69px] bottom-0 z-40  w-64 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-transform ease-in-out duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className='flex flex-col px-2 py-4 items-center h-full'>
-            <span className='flex gap-2 w-full shrink-0 bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                <LucidePlus></LucidePlus>
+            <span className='flex gap-2 w-full shrink-0 bg-blue-600 text-white items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-700 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                <LucidePlus size={16}></LucidePlus>
                 <button>Create Workflow</button>
             </span>
-            <div className='flex flex-1 flex-col overflow-y-auto w-full min-h-0 gap-1 my-2'>
+            <div className='flex flex-1 flex-col overflow-y-auto w-full min-h-0 gap-1 mt-4'>
                 <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-900/80 items-center justify-start px-3 py-2 border border-transparent rounded-lg hover:bg-blue-100/80 hover:text-blue-950 cursor-pointer transition-all font-medium text-sm'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
-                    <button>Workflow1</button>
-                </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
-                    <button>Workflow1</button>
-                </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
-                    <button>Workflow1</button>
-                </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
-                    <button>Workflow1</button>
-                </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
-                    <button>Workflow1</button>
-                </span>
-                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                    <Computer></Computer>
+                <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    <Computer size={16}></Computer>
                     <button>Workflow1</button>
                 </span>
             </div>
             <span className='flex gap-2.5 w-full shrink-0 items-center px-3 py-2 text-blue-900 hover:bg-blue-100/80 font-medium text-sm transition-colors cursor-pointer rounded-lg'>
-                <Workflow></Workflow>
+                <Workflow size={16}></Workflow>
                 <button>Nodes</button>
-                <ArrowRight className='ml-auto'></ArrowRight>
+                <ArrowRight className='ml-auto' size={16}></ArrowRight>
             </span>
         </div>
     </aside>

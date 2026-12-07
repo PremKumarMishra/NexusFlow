@@ -7,10 +7,10 @@ const Topbar = ({menuOpen,setMenuOpen}) => {
 		<div className='flex gap-2 items-center'>
 			<Menu className={`${menuOpen ? 'bg-blue-50' : 'bg-white'} hover:bg-blue-50 rounded-xl p-2 cursor-pointer`} size={38} onClick={() => setMenuOpen(!menuOpen)}></Menu>
         	<h2 className='uppercase font-semibold text-2xl'>NexusFlow</h2>
-			<h3 className='ml-5 px-4 py-0.5 bg-blue-50 rounded-md border-2 border-gray-200'>Factory1</h3>
+			<h3 className='ml-5 px-4 py-0.5 bg-blue-50 rounded-md border-2 border-gray-200'>Workflow1</h3>
 		</div>
 		<div className='flex gap-2 items-center'>
-			<button className='px-4 py-2 bg-blue-500 hover:bg-blue-400 transition-all text-white rounded-md cursor-pointer'>Deploy</button>
+			<button className='px-4 py-2 bg-blue-600 hover:bg-blue-700 transition-all text-white rounded-md cursor-pointer'>Deploy</button>
 			<div className='flex items-center justify-center p-2 bg-blue-50 rounded-full border-2 border-zinc-200'>
 				<User2 className='cursor-pointer'></User2>
 			</div>
