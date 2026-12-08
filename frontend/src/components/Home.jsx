@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Modal from './Modal';
 import { Node } from './Node';
+import {useAuth} from '../context/AuthContext'
 
 const INITIAL_FORM_DATA = {
   email: '',
@@ -19,6 +20,7 @@ const Home = () => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
+  const {setAccessToken} = useAuth();
 
   const [modal, setModal] = useState({
     isOpen: false,
@@ -78,6 +80,11 @@ const Home = () => {
             {
                 email,
                 password,
+            })
+            .then((resp) =>
+            {
+                const {accessToken} = resp.data;
+                setAccessToken(accessToken);
             });
             showInfo('Signed in successfully.', 'Welcome Back');
             navigate('/workflow');
@@ -85,13 +92,11 @@ const Home = () => {
         else 
         {
             const { email, password, username } = formData;
-            const resp = await axios.post('http://localhost:5000/profile/auth/register', {
+            await axios.post('http://localhost:5000/profile/auth/register', {
                 email,
                 password,
                 username,
             });
-            console.log(resp);
-            
             showInfo('Account created! You can now sign in.', 'Registered');
             switchTab(0);
         }

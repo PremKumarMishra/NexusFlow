@@ -1,9 +1,7 @@
-import mongoose from "mongoose";
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';
 import User from '../models/user.js';
 import {SignJWT,jwtVerify} from 'jose';
-import { log } from "console";
 
 const saltRounds = 10;
 const jwtAccess = new TextEncoder().encode(process.env.JWT_ACCESS);
@@ -16,7 +14,7 @@ const setRefreshCookie = (res,token) =>
         httpOnly:true,
         sameSite:'strict',
         secure: process.env.NODE_ENV === "production",
-        path:"/api/auth/",
+        path:"/profile/auth/",
         maxAge: 1000 * 60 * 60 * 24 * 7
     })
 }
@@ -185,7 +183,7 @@ export const refreshUser = async (req,res) =>
     }
     catch(error)
     {
-        res.clearCookie("refreshToken",{path:'/api/auth/'})
+        res.clearCookie("refreshToken",{path:'/profile/auth/'})
         res.status(401).json({status : "Invalid Refresh Token"});
     }
 
@@ -210,6 +208,6 @@ export const logoutUser = async (req,res) =>
         }
         catch{} // Token is already invalid
     }
-    res.clearCookie("refreshToken",{path: "/api/auth/"});
+    res.clearCookie("refreshToken",{path: "/profile/auth/"});
     res.status(200).json({status:'Logged Out'});
 }

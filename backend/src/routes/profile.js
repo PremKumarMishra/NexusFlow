@@ -1,6 +1,7 @@
 import express from 'express';
 import expressRateLimit from 'express-rate-limit';
 import {registerUser,loginUser,refreshUser} from '../controllers/profileController.js';
+import workflowRouter from './workflow.js';
 
 //Initialize Rate Limiters
 const loginRateLimiter = expressRateLimit({
@@ -19,5 +20,7 @@ const router = express.Router();
 router.post("/auth/register",registerUser);
 router.post("/auth/login",loginRateLimiter,loginUser);
 router.post("/auth/refresh",refreshRateLimiter,refreshUser);
+router.use('/workflows',workflowRouter);
+
 
 export default router;
