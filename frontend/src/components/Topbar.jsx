@@ -6,7 +6,7 @@ const Topbar = ({menuOpen,setMenuOpen}) => {
     <div className='flex justify-between items-center bg-gradient-to-br from-slate-50 via-white to-blue-50/50 border-b-2 border-zinc-300 px-4 py-3'>
 		<div className='flex gap-2 items-center'>
 			<Menu className={`${menuOpen ? 'bg-blue-50' : 'bg-white'} hover:bg-blue-50 rounded-xl p-2 cursor-pointer`} size={38} onClick={() => setMenuOpen(!menuOpen)}></Menu>
-        	<h2 className='uppercase font-semibold text-2xl'>NexusFlow</h2>
+        	<h2 className='uppercase font-semibold text-2xl tracking-wide'>NexusFlow</h2>
 			<h3 className='ml-5 px-4 py-0.5 bg-blue-50 rounded-md border-2 border-gray-200'>Workflow1</h3>
 		</div>
 		<div className='flex gap-2 items-center'>
