@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 const Modal = ({
     isOpen,
@@ -35,36 +36,27 @@ const Modal = ({
         };
 
     return (
-        <div
-        className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-auto"
-        role="alert"
-        aria-live="assertive"
-        >
-        <div
-            className={`flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg ${styles.wrapper}`}
-        >
-            <span
-            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${styles.badge}`}
+        createPortal(
+            <div
+                className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-auto"
+                role="alert"
+                aria-live="assertive"
             >
-            {styles.icon}
-            </span>
-
-            <div className="flex-1 text-sm">
-            {title && <p className="font-semibold">{title}</p>}
-            {message && <p className="mt-0.5 leading-snug opacity-90">{message}</p>}
+                <div
+                    className={`flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg ${styles.wrapper}`}>
+                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${styles.badge}`}>
+                        {styles.icon}
+                    </span>
+                    <div className="flex-1 text-sm">
+                        {title && <p className="font-semibold">{title}</p>}
+                        {message && <p className="mt-0.5 leading-snug opacity-90">{message}</p>}
+                    </div>
+                    <button type="button" onClick={onClose} aria-label="Close notification" className={`rounded p-1 text-sm font-medium transition ${styles.closeBtn}`}>
+                    ✕
+                    </button>
+                </div>
             </div>
-
-            <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close notification"
-            className={`rounded p-1 text-sm font-medium transition ${styles.closeBtn}`}
-            >
-            ✕
-            </button>
-        </div>
-        </div>
-    );
+    ),document.body);
 };
 
 export default Modal;
