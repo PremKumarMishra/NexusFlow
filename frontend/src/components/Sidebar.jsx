@@ -2,38 +2,34 @@ import React, { useEffect, useState } from 'react'
 import { LucidePlus,Workflow,Computer,ArrowRight} from 'lucide-react'
 import noDataSvg from "../assets/no_data.svg";
 import WorkflowDialog from './WorkflowDialog';
-import Modal from './Modal';
 import { useNetwork } from '../context/NetworkContext';
+import { useModal } from '../context/ModalContext';
 
 const Sidebar = ({isOpen}) => {
     const [workflows,setWorkflows] = useState([]);
     const [isLoadingWorkflow,setIsLoadingWorkflow] = useState(true);
     const [createWorkFlowOpen,setCreateWorkFlowOpen] = useState(false);
-    const [modal,setModal] = useState({
-        isOpen: false,
-        type: 'info',
-        title: '',
-        message: '',
-    })
+    const {showError} = useModal();
     const client = useNetwork();
 
-    //Modal Helper Functions
-    const showModalError = (message,title='Error') =>
-    {
-        setModal({isOpen:true,type:'error',message,title});
-    }
 
     const createWorkFlow = (workflowName,workflowDesc) => 
     {
         setCreateWorkFlowOpen(false);
-        client.post('/profile/workflows')
+        if (!workflowName || !workflowDesc) return ;
+        
+        client.post('/profile/workflows',{name : workflowName})
         .then((resp) => {
-            console.log(resp);
+            const workflow = resp.data?.workflow || {};
+            if (workflow)
+            {
+                setWorkflows((prev) => ([...prev,workflow]));
+            }
             
         })
         .catch((err) => {
             const message = err.response?.data?.status || 'Failed to create workflow.';
-            showModalError(message);
+            showError(message);
         })
     }
 
@@ -42,9 +38,8 @@ const Sidebar = ({isOpen}) => {
         {
             try
             {
-                const workflows = await client.get("/profile/workflows");
-                console.log(workflows);
-                setWorkflows(workflows.data?.workflows || []);
+                const resp = await client.get("/profile/workflows");
+                setWorkflows(resp.data?.workflows || []);
             }
             catch{}
             finally
@@ -58,7 +53,6 @@ const Sidebar = ({isOpen}) => {
 
   return (
     <aside className={`fixed inset-y-0 left-0 top-[69px] bottom-0 z-40  w-64 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-transform ease-in-out duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <Modal isOpen={modal.isOpen} type={modal.type} title={modal.title} message={modal.message}/>
         <div className='flex flex-col px-2 py-4 items-center h-full'>
             <button onClick={() => setCreateWorkFlowOpen(true)} type='button' className='flex gap-2 w-full shrink-0 bg-blue-600 text-white items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-700 cursor-pointer transition-all font-medium text-sm shadow-card'>
                 <LucidePlus size={16}></LucidePlus>
@@ -77,19 +71,15 @@ const Sidebar = ({isOpen}) => {
                 ) : 
                 (
                     <>
-                        <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                            <Computer size={16}></Computer>
-                            <button>Workflow1</button>
-                        </span>
-                        <span className='flex gap-2 w-full  bg-white text-blue-900/80 items-center justify-start px-3 py-2 border border-transparent rounded-lg hover:bg-blue-100/80 hover:text-blue-950 cursor-pointer transition-all font-medium text-sm'>
-                            <Computer size={16}></Computer>
-                            <button>Workflow1</button>
-                        </span>
-                        <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                            <Computer size={16}></Computer>
-                            <button>Workflow1</button>
-                        </span>
-                        <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                    {
+                        workflows.map((p) => (
+                            <span key={p._id} className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                                <Computer size={16}></Computer>
+                                <button>{p.name}</button>
+                            </span>
+                        ))
+                    }
+                        {/* <span className='flex gap-2 w-full  bg-white text-blue-900/80 items-center justify-start px-3 py-2 border border-transparent rounded-lg hover:bg-blue-100/80 hover:text-blue-950 cursor-pointer transition-all font-medium text-sm'>
                             <Computer size={16}></Computer>
                             <button>Workflow1</button>
                         </span>
@@ -113,6 +103,14 @@ const Sidebar = ({isOpen}) => {
                             <Computer size={16}></Computer>
                             <button>Workflow1</button>
                         </span>
+                        <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                            <Computer size={16}></Computer>
+                            <button>Workflow1</button>
+                        </span>
+                        <span className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                            <Computer size={16}></Computer>
+                            <button>Workflow1</button>
+                        </span> */}
                     </>
                 )}
             </div>

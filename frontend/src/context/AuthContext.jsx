@@ -5,6 +5,8 @@ const authContext = createContext(null);
 const AuthContext = ({children}) => 
 {
     const [accessToken,setAccessToken] = useState(null);
+    console.log(accessToken);
+    
     return (
         <authContext.Provider value={{accessToken,setAccessToken}}>
             {children}

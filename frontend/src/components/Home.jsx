@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import Modal from './Modal';
 import { Node } from './Node';
 import {useAuth} from '../context/AuthContext'
+import { useModal } from '../context/ModalContext';
 
 const INITIAL_FORM_DATA = {
   email: '',
@@ -21,26 +21,8 @@ const Home = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const {setAccessToken} = useAuth();
-
-  const [modal, setModal] = useState({
-    isOpen: false,
-    type: 'info',
-    title: '',
-    message: '',
-  });
-
-  const showError = (message, title = 'Error') => {
-    setModal({ isOpen: true, type: 'error', title, message });
-  };
-
-  const showInfo = (message, title = 'Success') => {
-    setModal({ isOpen: true, type: 'info', title, message });
-  };
-
-  const closeModal = () => {
-    setModal((prev) => ({ ...prev, isOpen: false }));
-  };
-
+  const {showInfo, showError} = useModal();
+  
   const switchTab = (idx) => {
     setFormData(INITIAL_FORM_DATA);
     setTabIdx(idx);
@@ -116,14 +98,6 @@ const Home = () => {
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-slate-50 via-white to-blue-50/50 text-blue-950 flex items-center">
-      <Modal
-        isOpen={modal.isOpen}
-        type={modal.type}
-        title={modal.title}
-        message={modal.message}
-        onClose={closeModal}
-      />
-
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Side: Visual IoT Telemetry Node Connected Template Showcase */}
         <section className="lg:col-span-7 xl:col-span-8 flex flex-col gap-5 min-w-0">

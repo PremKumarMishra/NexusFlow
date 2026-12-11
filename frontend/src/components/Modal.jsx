@@ -35,8 +35,7 @@ const Modal = ({
             icon: 'i',
         };
 
-    return (
-        createPortal(
+    return createPortal(
             <div
                 className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-auto"
                 role="alert"
@@ -56,7 +55,7 @@ const Modal = ({
                     </button>
                 </div>
             </div>
-    ),document.body);
+    ,document.body);
 };
 
 export default Modal;
