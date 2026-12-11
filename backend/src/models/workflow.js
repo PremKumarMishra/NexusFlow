@@ -55,7 +55,8 @@ const workflowSchema = mongoose.Schema(
         name : {
             type : String,
             required:true,
-            trim:true
+            trim:true,
+            unique:true
         },
         ownerId : {
             type : mongoose.SchemaTypes.ObjectId,
