@@ -1,23 +1,32 @@
 import React, { useEffect, useState } from 'react'
 import { LucidePlus,Workflow,Computer,ArrowRight} from 'lucide-react'
 import noDataSvg from "../assets/no_data.svg";
+import NodePanel from './NodePanel';
 import WorkflowDialog from './WorkflowDialog';
 import { useNetwork } from '../context/NetworkContext';
 import { useModal } from '../context/ModalContext';
 
-const Sidebar = ({isOpen}) => {
+const Sidebar = ({isOpen,setCurrentWorkflow}) => {
     const [workflows,setWorkflows] = useState([]);
     const [isLoadingWorkflow,setIsLoadingWorkflow] = useState(true);
     const [createWorkFlowOpen,setCreateWorkFlowOpen] = useState(false);
+    const [isCreating,setIsCreating] = useState(false);
+    const [selectedWorkflow,setSelectedWorkflow] = useState(null);
     const {showError} = useModal();
     const client = useNetwork();
 
+    const selectCurrentWorkflow = (workFlow) => 
+    {
+        setSelectedWorkflow(workFlow._id);
+        setCurrentWorkflow(workFlow.name);
+    }
 
     const createWorkFlow = (workflowName,workflowDesc) => 
     {
         setCreateWorkFlowOpen(false);
-        if (!workflowName || !workflowDesc) return ;
-        
+        if (!workflowName || !workflowDesc || isCreating) return ;
+        setIsCreating(true);
+
         client.post('/profile/workflows',{name : workflowName})
         .then((resp) => {
             const workflow = resp.data?.workflow || {};
@@ -31,6 +40,10 @@ const Sidebar = ({isOpen}) => {
             const message = err.response?.data?.status || 'Failed to create workflow.';
             showError(message);
         })
+        .finally(() =>
+        {
+            setIsCreating(false);
+        });
     }
 
     useEffect(() => {
@@ -55,7 +68,14 @@ const Sidebar = ({isOpen}) => {
     <aside className={`fixed inset-y-0 left-0 top-[69px] bottom-0 z-40  w-64 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-transform ease-in-out duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className='flex flex-col px-2 py-4 items-center h-full'>
             <button onClick={() => setCreateWorkFlowOpen(true)} type='button' className='flex gap-2 w-full shrink-0 bg-blue-600 text-white items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-700 cursor-pointer transition-all font-medium text-sm shadow-card'>
-                <LucidePlus size={16}></LucidePlus>
+                {
+                    !isCreating ? (
+                        <LucidePlus size={16}></LucidePlus>
+                    ) :
+                    (
+                        <div role="status" aria-label='loading' className='w-4 h-4 rounded-full animate-spin border-2 border-slate-200 border-t-blue-600'/>             
+                    )
+                }
                 <span>Create Workflow</span>
             </button>
             <div className='flex flex-1 flex-col overflow-y-auto w-full min-h-0 gap-1 mt-4'>
@@ -73,10 +93,10 @@ const Sidebar = ({isOpen}) => {
                     <>
                     {
                         workflows.map((p) => (
-                            <span key={p._id} className='flex gap-2 w-full  bg-white text-blue-700 items-center justify-start px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-100/50 cursor-pointer transition-all font-medium text-sm shadow-card'>
+                            <button type='button' onClick={() => selectCurrentWorkflow(p)} key={p._id} className={`flex gap-2 w-full  bg-white ${selectedWorkflow === p._id ? 'text-blue-700 border-blue-200 hover:bg-blue-100/50 shadow-card' : 'text-blue-900/80 border-transparent hover:bg-blue-100/80 hover:text-blue-950'} items-center justify-start px-3 py-2 border rounded-lg cursor-pointer transition-all font-medium text-sm`}>
                                 <Computer size={16}></Computer>
-                                <button>{p.name}</button>
-                            </span>
+                                <span>{p.name}</span>
+                            </button>
                         ))
                     }
                         {/* <span className='flex gap-2 w-full  bg-white text-blue-900/80 items-center justify-start px-3 py-2 border border-transparent rounded-lg hover:bg-blue-100/80 hover:text-blue-950 cursor-pointer transition-all font-medium text-sm'>
@@ -123,6 +143,7 @@ const Sidebar = ({isOpen}) => {
         {createWorkFlowOpen && (
             <WorkflowDialog onWorkflowCreate={createWorkFlow}></WorkflowDialog>
         )}
+        <NodePanel></NodePanel>
     </aside>
   )
 }
