@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { LucidePlus,Workflow,Computer,ArrowRight} from 'lucide-react'
 import noDataSvg from "../assets/no_data.svg";
-import NodePanel from './NodePanel';
+import RootPanel from './NodePanels/RootPanel';
 import WorkflowDialog from './WorkflowDialog';
 import { useNetwork } from '../context/NetworkContext';
 import { useModal } from '../context/ModalContext';
@@ -12,24 +12,41 @@ const Sidebar = ({isOpen,setCurrentWorkflow}) => {
     const [createWorkFlowOpen,setCreateWorkFlowOpen] = useState(false);
     const [isCreating,setIsCreating] = useState(false);
     const [selectedWorkflow,setSelectedWorkflow] = useState(null);
+    const [nodesPanelOpen,setNodesPanelOpen] = useState(false);
+    const panelCloseTimerRef = useRef(null);
     const {showError} = useModal();
     const client = useNetwork();
 
+    const onPanelHover = () =>
+    {
+        clearTimeout(panelCloseTimerRef.current);
+        setNodesPanelOpen(true);
+    }
+
+    const onPanelUnhover = () =>
+    {
+        panelCloseTimerRef.current = setTimeout(()=>setNodesPanelOpen(false),180);
+    }
+
+    //Update States On Selecting Workflow
     const selectCurrentWorkflow = (workFlow) => 
     {
         setSelectedWorkflow(workFlow._id);
         setCurrentWorkflow(workFlow.name);
     }
 
+    //Create New Workflow
     const createWorkFlow = (workflowName,workflowDesc) => 
     {
         setCreateWorkFlowOpen(false);
-        if (!workflowName || !workflowDesc || isCreating) return ;
+        if (!workflowName || !workflowDesc) return ;
         setIsCreating(true);
 
         client.post('/profile/workflows',{name : workflowName})
         .then((resp) => {
             const workflow = resp.data?.workflow || {};
+            console.log(workflow);
+            
             if (workflow)
             {
                 setWorkflows((prev) => ([...prev,workflow]));
@@ -45,7 +62,13 @@ const Sidebar = ({isOpen,setCurrentWorkflow}) => {
             setIsCreating(false);
         });
     }
+    //Clear Node Panel Timer 
+    useEffect(() =>
+    {
+        return () => clearTimeout(panelCloseTimerRef.current);
+    },[])
 
+    //Fetch User Workflows
     useEffect(() => {
         const getWorkflows = async() =>
         {
@@ -67,7 +90,7 @@ const Sidebar = ({isOpen,setCurrentWorkflow}) => {
   return (
     <aside className={`fixed inset-y-0 left-0 top-[69px] bottom-0 z-40  w-64 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-transform ease-in-out duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className='flex flex-col px-2 py-4 items-center h-full'>
-            <button onClick={() => setCreateWorkFlowOpen(true)} type='button' className='flex gap-2 w-full shrink-0 bg-blue-600 text-white items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-700 cursor-pointer transition-all font-medium text-sm shadow-card'>
+            <button disabled={isCreating} onClick={() => setCreateWorkFlowOpen(true)} type='button' className='flex gap-2 w-full shrink-0 bg-blue-600 text-white items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-700 cursor-pointer transition-all font-medium text-sm shadow-card'>
                 {
                     !isCreating ? (
                         <LucidePlus size={16}></LucidePlus>
@@ -134,7 +157,7 @@ const Sidebar = ({isOpen,setCurrentWorkflow}) => {
                     </>
                 )}
             </div>
-            <button type='button' className='flex gap-2.5 w-full shrink-0 items-center px-3 py-2 text-blue-900 hover:bg-blue-100/80 font-medium text-sm transition-colors cursor-pointer rounded-lg'>
+            <button type='button' onMouseEnter={onPanelHover} onMouseLeave={onPanelUnhover} className='flex gap-2.5 w-full shrink-0 items-center px-3 py-2 text-blue-900 hover:bg-blue-100/80 font-medium text-sm transition-colors cursor-pointer rounded-lg'>
                 <Workflow size={16}></Workflow>
                 <span>Nodes</span>
                 <ArrowRight className='ml-auto' size={16}></ArrowRight>
@@ -143,7 +166,12 @@ const Sidebar = ({isOpen,setCurrentWorkflow}) => {
         {createWorkFlowOpen && (
             <WorkflowDialog onWorkflowCreate={createWorkFlow}></WorkflowDialog>
         )}
-        <NodePanel></NodePanel>
+        
+        {
+            nodesPanelOpen && selectedWorkflow && isOpen && (
+                <RootPanel onMouseEnter={onPanelHover} onMouseLeave={onPanelUnhover}></RootPanel>
+            )
+        }
     </aside>
   )
 }
