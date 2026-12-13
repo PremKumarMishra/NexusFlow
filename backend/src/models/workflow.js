@@ -87,5 +87,17 @@ const workflowSchema = mongoose.Schema(
     }
 );
 
+workflowSchema.set('toJSON',{
+    transform(doc,ret)
+    {
+        delete ret.__v;
+        delete ret.updatedAt;
+        delete ret.isActive;
+        delete ret.ownerId;
+        delete ret.createdAt;
+        return ret;
+    }
+})
+
 const Workflow = mongoose.model('Workflow',workflowSchema);
 export default Workflow;
