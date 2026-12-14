@@ -88,7 +88,7 @@ const Sidebar = ({isOpen,setCurrentWorkflow}) => {
     },[client])
 
   return (
-    <aside className={`fixed inset-y-0 left-0 top-[69px] bottom-0 z-40  w-64 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-transform ease-in-out duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+    <aside className={`relative z-40 w-64 shrink-0 bg-blue-50 border-r border-r-blue-200 shadow-2xl transition-all ease-in-out duration-300 ${isOpen ? 'ml-0' : '-ml-64'}`}>
         <div className='flex flex-col px-2 py-4 items-center h-full'>
             <button disabled={isCreating} onClick={() => setCreateWorkFlowOpen(true)} type='button' className='flex gap-2 w-full shrink-0 bg-blue-600 text-white items-center justify-center px-3 py-2 border border-blue-200 rounded-lg hover:bg-blue-700 cursor-pointer transition-all font-medium text-sm shadow-card'>
                 {

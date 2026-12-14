@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { GitBranch,Zap,Database,ArrowRight,Cpu,RadioTower,CloudDownload,SlidersHorizontal,TrendingUp,Shuffle,Timer,GitMerge,AlertTriangle,Webhook,ChartArea} from 'lucide-react'
 import SubPanel from './SubPanel'
-import { nodes } from '../../nodeRegistry'
+import { nodes } from '../Nodes/nodeRegistry'
 
 
 const RootPanel = ({onMouseEnter,onMouseLeave}) => {

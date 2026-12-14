@@ -7,7 +7,7 @@ import {useAuth} from '../context/AuthContext';
 
 const Workflow = () => {
     const [menuOpen,setMenuOpen] = useState(true);
-    const [currentWorkflow,setCurrentWorkflow]= useState('None');
+    const [currentWorkflow,setCurrentWorkflow]= useState(null);
 	const {accessToken,setAccessToken} = useAuth();
 	if (!accessToken)
 	{
@@ -18,9 +18,9 @@ const Workflow = () => {
 			<header>
 				<Topbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentWorkflow={currentWorkflow}></Topbar>
 			</header>
-			<main className='flex flex-1 min-h-0'>
+			<main className='flex flex-1 min-h-0 overflow-hidden'>
 				<Sidebar isOpen={menuOpen} setCurrentWorkflow={setCurrentWorkflow}></Sidebar>
-                <Canvas></Canvas>   
+                <Canvas currentWorkflow={currentWorkflow}></Canvas>   
 			</main>
 		</div>
 	)

@@ -14,7 +14,7 @@ const SubPanel = ({onMouseEnter,onMouseLeave,nodeProps}) => {
                 child.map((n) => (
                     <button draggable onDragStart={(e) => onDragStart(e,n.type)} key={n.name} className='flex gap-1 items-center w-full text-sm text-left rounded-lg px-3 py-2 hover:bg-blue-50 text-blue-900'>
                         <n.icon size={16}></n.icon>
-                        <span>{n.name}</span> 
+                        <span>{n.label}</span> 
                     </button>
                 ))
             }
