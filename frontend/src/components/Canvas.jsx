@@ -1,7 +1,14 @@
 import React, { useCallback } from 'react'
 import createSvg from '../assets/create.svg'
+import { ReactFlow,ReactFlowProvider,Background,MiniMap,Controls, BackgroundVariant, useReactFlow,addEdge,useNodesState,useEdgesState } from '@xyflow/react'
+import { nodes,getNodeMeta } from './Nodes/nodeRegistry'
+import {workflowNodeTypes} from './Nodes/WorkflowNode';
 
 const Canvas = ({currentWorkflow}) => {
+    const [nodes,setNodes,onNodesChange] = useNodesState([]);
+    const [edges,setEdges,onEdgesChange] = useEdgesState([]);
+    const {screenToFlowPosition} = useReactFlow();
+
     const onDragOver = useCallback((e) =>
     {
         e.preventDefault();
@@ -11,14 +18,38 @@ const Canvas = ({currentWorkflow}) => {
     const onDrop = useCallback((e) => {
         e.preventDefault();
         if (!currentWorkflow) return ;
-        const type = e.dataTransfer.getData("application/reactflow");
-        console.log(type);
+        const rawDropData = e.dataTransfer.getData("application/reactflow");
+        const {nodeType,category} = JSON.parse(rawDropData);
+        console.log(nodeType,category);
         
+        const nodeMeta = getNodeMeta(nodeType,category);
+        if (!nodeMeta) return;
         
-    },[currentWorkflow]);
+        const position = screenToFlowPosition({
+            x: e.clientX,
+            y: e.clientY
+        });
+        
+        const newNode = {
+            id : `${nodeType}_${crypto.randomUUID().slice(0,8)}`,
+            type : nodeType,
+            category,
+            position,
+            data : {
+                label : nodeMeta.label,
+                config : {...nodeMeta.defaultConfig}
+            }
+        }
+        setNodes((nds) => (nds.concat(newNode)));
+        
+    },[currentWorkflow,screenToFlowPosition,setNodes]);
+
+    const isValidConnection = useCallback((connection) => {
+        return connection.target !== connection.source
+    },[])
 
     return (
-        <div className='relative min-w-0 flex flex-1 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-[size:20px_20px]' onDragOver={onDragOver} onDrop={onDrop}>
+        <div className='relative min-w-0 flex flex-1' onDragOver={onDragOver} onDrop={onDrop}>
             {
                 (!currentWorkflow && 
                     <div className="absolute inset-0 z-10 flex flex-col gap-1 items-center justify-center pointer-events-none">
@@ -27,8 +58,20 @@ const Canvas = ({currentWorkflow}) => {
                     </div>
                 )
             }
-            {/* <div role="status" aria-label="Loading"
-                className={`animate-spin rounded-full border-2 border-slate-200 border-t-blue-600 h-6 w-6`}/> */}
+            <ReactFlow
+                nodes={nodes}
+                edges={edges}
+                nodeTypes={workflowNodeTypes}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                isValidConnection={isValidConnection}
+                deleteKeyCode={['Backspace','Delete']}
+                proOptions={{'hideAttribution' : true}}
+            >
+                <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color='black'/>
+                <Controls/>
+                <MiniMap zoomable pannable></MiniMap>
+            </ReactFlow>
         </div>
     )
 }

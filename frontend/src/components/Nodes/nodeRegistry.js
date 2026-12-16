@@ -1,5 +1,16 @@
 
 import {Cpu,RadioTower,CloudDownload,SlidersHorizontal,TrendingUp,Shuffle,Timer,GitMerge,AlertTriangle,Webhook,ChartArea} from 'lucide-react'
+
+export const getNodeMeta = (nodeType,category) =>
+{    
+    const child = nodes?.[category].child;
+    
+    child.forEach((ele) => {
+        if (ele.type === nodeType) return ele;
+    });
+    return null;
+}
+
 export const nodes = {
     data : {
         mClass : 'mb-25',

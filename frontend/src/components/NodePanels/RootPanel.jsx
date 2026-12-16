@@ -6,22 +6,22 @@ import { nodes } from '../Nodes/nodeRegistry'
 
 const RootPanel = ({onMouseEnter,onMouseLeave}) => {
     const [subPanelOpen,setSubPanelOpen] = useState(false);
-    const [childProps,setChildProps] = useState(nodes.data);
+    const [childProps,setChildProps] = useState({...nodes.data,category : 'data'});
     const panelCloseTimerRef = useRef(null);
     
     const onPanelHover = (e) =>
     {
         if (e.target.name === 'data')
         {
-            setChildProps(nodes.data);
+            setChildProps({...nodes.data,category : 'data'});
         }
         else if (e.target.name === 'logic')
         {
-            setChildProps(nodes.logic);
+            setChildProps({...nodes.logic,category : 'logic'});
         }
         else if (e.target.name === 'action')
         {
-            setChildProps(nodes.action);
+            setChildProps({...nodes.action,category : 'data'});
         }
         clearTimeout(panelCloseTimerRef.current);
         setSubPanelOpen(true);

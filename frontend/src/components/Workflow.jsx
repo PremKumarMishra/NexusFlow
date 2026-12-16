@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import Topbar from './Topbar'
 import Sidebar from './Sidebar'
 import Canvas from './Canvas'
+import { ReactFlowProvider } from '@xyflow/react'
 import { Navigate } from 'react-router-dom'
 import {useAuth} from '../context/AuthContext';
 
@@ -20,7 +21,9 @@ const Workflow = () => {
 			</header>
 			<main className='flex flex-1 min-h-0 overflow-hidden'>
 				<Sidebar isOpen={menuOpen} setCurrentWorkflow={setCurrentWorkflow}></Sidebar>
-                <Canvas currentWorkflow={currentWorkflow}></Canvas>   
+                <ReactFlowProvider>
+                    <Canvas currentWorkflow={currentWorkflow}></Canvas>
+                </ReactFlowProvider>
 			</main>
 		</div>
 	)
