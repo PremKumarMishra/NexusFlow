@@ -19,6 +19,7 @@ const Canvas = ({currentWorkflow}) => {
         e.preventDefault();
         if (!currentWorkflow) return ;
         const rawDropData = e.dataTransfer.getData("application/reactflow");
+        if (!rawDropData) return;
         const {nodeType,category} = JSON.parse(rawDropData);
         console.log(nodeType,category);
         
@@ -33,7 +34,6 @@ const Canvas = ({currentWorkflow}) => {
         const newNode = {
             id : `${nodeType}_${crypto.randomUUID().slice(0,8)}`,
             type : nodeType,
-            category,
             position,
             data : {
                 label : nodeMeta.label,
@@ -43,6 +43,16 @@ const Canvas = ({currentWorkflow}) => {
         setNodes((nds) => (nds.concat(newNode)));
         
     },[currentWorkflow,screenToFlowPosition,setNodes]);
+
+    const onConnect = useCallback((params) => {
+        setEdges((edge) => addEdge({
+            ...params,
+            id: `edge_${crypto.randomUUID().slice(0, 8)}`,
+            type: 'default',
+            animated: true,
+            style: { stroke: '#2563eb', strokeWidth: 2 },
+          },edge))
+    },[setEdges])
 
     const isValidConnection = useCallback((connection) => {
         return connection.target !== connection.source
@@ -64,6 +74,7 @@ const Canvas = ({currentWorkflow}) => {
                 nodeTypes={workflowNodeTypes}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
+                onConnect={onConnect}
                 isValidConnection={isValidConnection}
                 deleteKeyCode={['Backspace','Delete']}
                 proOptions={{'hideAttribution' : true}}

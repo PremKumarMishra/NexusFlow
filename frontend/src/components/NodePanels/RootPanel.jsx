@@ -21,7 +21,7 @@ const RootPanel = ({onMouseEnter,onMouseLeave}) => {
         }
         else if (e.target.name === 'action')
         {
-            setChildProps({...nodes.action,category : 'data'});
+            setChildProps({...nodes.action,category : 'action'});
         }
         clearTimeout(panelCloseTimerRef.current);
         setSubPanelOpen(true);

@@ -4,12 +4,26 @@ import {Cpu,RadioTower,CloudDownload,SlidersHorizontal,TrendingUp,Shuffle,Timer,
 export const getNodeMeta = (nodeType,category) =>
 {    
     const child = nodes?.[category].child;
-    
-    child.forEach((ele) => {
-        if (ele.type === nodeType) return ele;
-    });
-    return null;
+    return child.find((ele) => ele.type === nodeType) || null;
 }
+
+export const CATEGORY_STYLES = {
+  data: {
+    badge: 'Source',
+    iconClass: 'bg-blue-50 text-blue-600 border-blue-100',
+    handleColor: '#2563eb',
+  },
+  logic: {
+    badge: 'Logic',
+    iconClass: 'bg-indigo-50 text-indigo-600 border-indigo-100',
+    handleColor: '#4f46e5',
+  },
+  action: {
+    badge: 'Action',
+    iconClass: 'bg-amber-50 text-amber-600 border-amber-100',
+    handleColor: '#d97706',
+  },
+};
 
 export const nodes = {
     data : {
